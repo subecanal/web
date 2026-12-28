@@ -2082,6 +2082,27 @@ def banner_fotos_html(slug):
                      escenas=_escenas(escenas, b["nombre"], cada=6))
 
 
+def banner_munecos_html():
+    """Mapa de los muñecos de fin de año: ocupa el cuadrado de «Próxima parada»
+    hasta MUNECOS_HASTA y después se oculta solo (vuelve «Próxima parada»).
+    El mapa completo es munecos.html (página suelta, no la genera este archivo)."""
+    if not MUNECOS_ACTIVO:
+        return ""
+    pines = "".join(
+        '<img src="assets/banners/munecos/muneco.svg" alt="" width="80" height="96" style="left:{}%;top:{}%;--n:{}">'.format(x, y, n)
+        for n, (x, y) in enumerate(MUNECOS_PINES))
+    return """<section class="bnr bnr-cuadro bnr-munecos" data-hasta="{hasta}" aria-label="Mapa de los muñecos de fin de año">
+  <img class="mun-mapa" src="assets/banners/munecos/mapa.webp" alt="" width="720" height="720" decoding="async">
+  <div class="mun-pines" aria-hidden="true">{pines}</div>
+  <div class="mun-texto">
+    <p class="mun-titulo">¿Dónde están los muñecos?</p>
+    <span class="bnr-btn">Abrir el mapa</span>
+  </div>
+  <a class="bnr-fotos-enlace mun-enlace" href="munecos.html" target="_blank" rel="noopener" aria-label="Abrir el mapa de los muñecos en otra pestaña"></a>
+  <img class="bnr-flecha" src="assets/banners/flecha-lima.webp" alt="" width="26" height="25">
+</section>""".format(hasta=MUNECOS_HASTA, pines=pines)
+
+
 def banner_relevo_html(primero, respaldo):
     """Un espacio que nunca queda vacío: si el primer banner se oculta solo
     (por ejemplo, «Sacá tu pasaje» sin eventos), aparece el de respaldo."""
@@ -2092,6 +2113,12 @@ def banner_relevo_html(primero, respaldo):
 def banner_roots_fino_html():
     cuadro = banner_roots_html()
     return cuadro.replace("bnr bnr-cuadro bnr-roots", "bnr bnr-fino bnr-roots", 1) if cuadro else ""
+
+
+# Banner «¿Dónde están los muñecos?» (Año Nuevo 2027)
+MUNECOS_ACTIVO = True
+MUNECOS_HASTA = "2027-01-01T03:00:00-03:00"
+MUNECOS_PINES = [(34.2, 17.8), (43.6, 16.9), (29.2, 36.1), (30.8, 41.9), (36.1, 42.2), (38.9, 54.2), (31.4, 51.9), (73.3, 46.9)]  # posición de cada muñeco en el recorte del mapa (% desde la izquierda y desde arriba)
 
 
 # Letra monoespaciada de las etiquetas de boleto (solo en las páginas con banners)
@@ -2114,7 +2141,7 @@ if __name__ == "__main__":
                 banner_franja=banner_rotador_fino_html(),
                 banner_cuadros="\n".join(h for h in (
                     banner_fotos_html("mascaro"),
-                    banner_relevo_html(banner_eventos_html(), banner_proxima_parada_html()),
+                    banner_relevo_html(banner_munecos_html(), banner_relevo_html(banner_eventos_html(), banner_proxima_parada_html())),
                     banner_fotos_html("refugio62"),
                 ) if h),
             ),
