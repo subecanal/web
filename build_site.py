@@ -2089,10 +2089,10 @@ def banner_munecos_html():
     if not MUNECOS_ACTIVO:
         return ""
     pines = "".join(
-        '<img src="assets/banners/munecos/muneco.svg" alt="" width="80" height="96" style="left:{}%;top:{}%;--n:{}">'.format(x, y, n)
+        '<img src="muneco.svg" alt="" width="80" height="96" style="left:{}%;top:{}%;--n:{}">'.format(x, y, n)
         for n, (x, y) in enumerate(MUNECOS_PINES))
     return """<section class="bnr bnr-cuadro bnr-munecos" data-hasta="{hasta}" aria-label="Mapa de los muñecos de fin de año">
-  <img class="mun-mapa" src="assets/banners/munecos/mapa.webp" alt="" width="720" height="720" decoding="async">
+  <img class="mun-mapa" src="mapa.webp" alt="" width="720" height="720" decoding="async">
   <div class="mun-pines" aria-hidden="true">{pines}</div>
   <div class="mun-texto">
     <p class="mun-titulo">¿Dónde están los muñecos?</p>
@@ -2100,6 +2100,7 @@ def banner_munecos_html():
   </div>
   <a class="bnr-fotos-enlace mun-enlace" href="munecos.html" target="_blank" rel="noopener" aria-label="Abrir el mapa de los muñecos en otra pestaña"></a>
   <img class="bnr-flecha" src="assets/banners/flecha-lima.webp" alt="" width="26" height="25">
+  <script>(function(b){{function f(){{b.hidden=Date.now()>=Date.parse(b.getAttribute("data-hasta"))}}f();setInterval(f,60000)}})(document.currentScript.parentNode)</script>
 </section>""".format(hasta=MUNECOS_HASTA, pines=pines)
 
 
